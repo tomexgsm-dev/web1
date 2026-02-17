@@ -1,0 +1,107 @@
+/* Base container */
+.tech-bg-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  background-color: #0F0F0F;
+  pointer-events: none;
+}
+
+/* Geometric Grid */
+.tech-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+  animation: grid-pulse 10s ease-in-out infinite;
+}
+
+/* Floating Particles */
+.tech-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background-color: #3B82F6;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #3B82F6, 0 0 20px #A855F7;
+  opacity: 0.6;
+}
+
+/* Connecting Lines */
+.tech-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.3), transparent);
+  transform-origin: left center;
+  opacity: 0;
+}
+
+/* Hexagons */
+.tech-hexagon {
+  position: absolute;
+  opacity: 0.1;
+  fill: transparent;
+  stroke: #A855F7;
+  stroke-width: 1;
+}
+
+/* Code Snippets */
+.tech-code {
+  position: absolute;
+  font-family: 'Fira Code', monospace;
+  font-size: 14px;
+  color: rgba(59, 130, 246, 0.4);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* Animations */
+@keyframes grid-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes float-up {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.8; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+@keyframes float-random {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(10px, -10px); }
+  50% { transform: translate(-5px, 15px); }
+  75% { transform: translate(-10px, -5px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.1; stroke: #A855F7; }
+  50% { opacity: 0.3; stroke: #3B82F6; }
+}
+
+@keyframes code-fade {
+  0% { opacity: 0; transform: translateY(20px); }
+  20% { opacity: 0.4; }
+  80% { opacity: 0.4; }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes line-anim {
+  0% { width: 0; opacity: 0; }
+  50% { width: 100px; opacity: 0.4; }
+  100% { width: 0; opacity: 0; transform: translateX(100px); }
+}
